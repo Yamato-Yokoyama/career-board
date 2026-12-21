@@ -1,0 +1,31 @@
+# 求人で数える技術の辞書。キー＝表に出る名前、group＝まとまり、re＝正規表現（大文字小文字は無視）
+# 増やすときはここに1行足すだけ。次の週から数えられる（過去の週は数え直さない）
+python:        {group: 言語, re: '\bpython\b'}
+typescript_js: {group: 言語, re: '\b(typescript|javascript|node\.?js)\b'}
+java:          {group: 言語, re: '\bjava\b(?!script)'}
+cpp:           {group: 言語, re: '(c\+\+|\bcpp\b)'}
+sql:           {group: 言語, re: '\bsql\b'}
+llm:           {group: AI, re: '\b(llms?|large language models?|gpt|generative ai|genai)\b'}
+agents:        {group: AI, re: '\b(agents?|agentic|multi-agent)\b'}
+rag_search:    {group: AI, re: '\b(rag|retrieval|semantic search|vector (search|database|db)|embeddings?)\b'}
+evaluation:    {group: AI, re: '\b(evaluation|evals?|benchmark(s|ing)?)\b'}
+nlp:           {group: AI, re: '\b(nlp|natural language processing|computational linguistics)\b'}
+ml_basics:     {group: AI, re: '\b(machine learning|scikit-learn|sklearn|statistics)\b'}
+deep_learning: {group: AI, re: '\b(deep learning|transformers?|neural networks?|bert)\b'}
+pytorch:       {group: AI, re: '\b(pytorch|torch|tensorflow)\b'}
+fine_tuning:   {group: AI, re: '\b(fine-?tun(e|ing)|lora|rlhf)\b'}
+langchain:     {group: AI, re: '\b(langchain|langgraph|llamaindex)\b'}
+backend_api:   {group: 開発, re: '\b(rest(ful)? apis?|fastapi|flask|django|backend|microservices?)\b'}
+frontend:      {group: 開発, re: '\b(react|vue|angular|frontend|front-end)\b'}
+docker_k8s:    {group: 運用, re: '\b(docker|kubernetes|k8s|containers?)\b'}
+ci_cd:         {group: 運用, re: '\b(ci/cd|ci ?cd|github actions|gitlab ci|jenkins|continuous integration)\b'}
+cloud:         {group: 運用, re: '\b(aws|azure|gcp|google cloud|cloud)\b'}
+mlops:         {group: 運用, re: '\b(mlops|mlflow|weights & biases|wandb|model monitoring|llmops)\b'}
+data_pipeline: {group: 運用, re: '\b(spark|airflow|etl|data pipelines?|databricks|kafka)\b'}
+git:           {group: 運用, re: '\bgit(hub|lab)?\b'}
+# --- セキュリティ層---
+security:          {group: セキュリティ, re: '\b(security|cybersecurity|cyber security|infosec)\b'}
+prompt_injection:  {group: セキュリティ, re: '\b(prompt injection|jailbreak(s|ing)?|adversarial)\b'}
+ai_safety:         {group: セキュリティ, re: '\b(ai safety|guardrails?|red[- ]team(ing)?|responsible ai|alignment)\b'}
+soc_siem:          {group: セキュリティ, re: '\b(soc|siem|threat (detection|intelligence|hunting)|incident response|splunk|sentinel)\b'}
+vuln_owasp:        {group: セキュリティ, re: '\b(owasp|vulnerabilit(y|ies)|cve|penetration test(ing)?|pentest)\b'}

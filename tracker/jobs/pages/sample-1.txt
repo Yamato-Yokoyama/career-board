@@ -1,0 +1,1 @@
+We build LLM agents and retrieval (RAG) pipelines in Python. You evaluate them, write tests, ship with Docker and CI/CD on AWS.

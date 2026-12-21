@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-21T12:00",
+  "projects": [
+    {
+      "name": "Sample: search project",
+      "current": "search_embed (cosine top-100)",
+      "due": "2026-12-27",
+      "links": ["https://github.com/<you>/<repo>"],
+      "milestones": [
+        {"task": "BM25 baseline", "done": true},
+        {"task": "Embedding search", "done": true},
+        {"task": "Hybrid (RRF)", "done": false}
+      ],
+      "today": [{"task": "Compare two embedding models", "done": false}],
+      "glossary": [{"name": "search_embed", "file": "retrieve/embed.py", "purpose": "Rank documents by cosine", "io": "query → top-k titles"}],
+      "log": [{"date": "12-21", "what": "Embedding search wired end to end"}]
+    }
+  ]
+}

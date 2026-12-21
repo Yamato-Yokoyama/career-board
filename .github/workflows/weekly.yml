@@ -1,0 +1,23 @@
+name: weekly
+on:
+  schedule:
+    - cron: "0 18 * * 6"   # every Saturday
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: tracker}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - run: python scripts/weekly.py
+      - run: |
+          git config user.name "weekly-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Weekly report $(date +%G-W%V)"
+          git push

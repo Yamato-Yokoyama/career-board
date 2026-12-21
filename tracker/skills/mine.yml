@@ -1,0 +1,7 @@
+# Your own skills. level: 0 none / 1 touched / 2 used in a project / 3 can explain it
+python: {level: 3}
+llm: {level: 2}
+rag_search: {level: 2}
+evaluation: {level: 2}
+agents: {level: 1}
+docker_k8s: {level: 1}

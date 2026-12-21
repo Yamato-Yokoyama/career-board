@@ -1,0 +1,1 @@
+Assess LLM and agent risks such as prompt injection and data leakage (OWASP LLM Top 10). Python, SIEM, threat detection, red teaming.
