@@ -105,6 +105,19 @@ def main() -> None:
     L += ["## 求人の状況", "",
           "| 状態 | 件数 |", "|---|---|"] + [f"| {k} | {v} |" for k, v in st.most_common()] + [""]
 
+    # 2b. グラフ（GitHub の README で Mermaid として絵になる）
+    top = sorted(kw, key=lambda k: -dem[k])[:12]
+    lv = lambda k: (mine.get(k) or {}).get("level", 0)
+    L += ["## グラフ：求められる割合（棒）と手持ち（線・レベル×33）", "", "```mermaid", "xychart-beta",
+          '    title "上位12の技術：求人の割合 % と手持ち"',
+          "    x-axis [" + ", ".join(f'"{k}"' for k in top) + "]",
+          '    y-axis "%" 0 --> 100',
+          "    bar [" + ", ".join(str(dem[k]) for k in top) + "]",
+          "    line [" + ", ".join(str(lv(k) * 33) for k in top) + "]", "```", "",
+          "棒が高くて線が低い所＝穴。", ""]
+    L += ["```mermaid", "pie showData", '    title "求人の状態"'] + \
+         [f'    "{k}" : {v}' for k, v in Counter(j.get("status") for j in jobs).most_common()] + ["```", ""]
+
     # 3. 求められる技術 × 手持ち
     L += [f"## 求められる技術 × 手持ち（追っている求人 {len(active)}件のうち本文を読めた {n_read}件）", "",
           "求める割合（BM25）＝長いページに1回だけ出る言葉（メニューなど）を外して数えた割合。1回でも＝単純に1回でも出た割合。",
@@ -140,6 +153,19 @@ def main() -> None:
     for c in top:
         L.append(f"| {c} | " + " | ".join(str(by[c][m] or "") for m in months) + f" | {sum(by[c].values())} |")
     L += ["", "注：レーダーが見つけた月で、会社が出した月とは少しずれる。1年分たまると「毎年この月」が見える。", ""]
+
+    # 6. 推移のグラフ（週ごと・上位5の技術。2週目から線になる）
+    old = list(csv.DictReader(hist.open(encoding="utf-8"))) if hist.exists() else []
+    weeks = sorted({r["week"] for r in old if r["week"] != week} | {week})
+    hv = {(r["week"], r["skill"]): r["demand"] for r in old}
+    for k in kw:
+        hv[(week, k)] = dem[k]
+    top5 = sorted(kw, key=lambda k: -dem[k])[:5]
+    L += ["## グラフ：週ごとの推移（上位5の技術・求人の割合 %）", "", "```mermaid", "xychart-beta",
+          '    title "' + " ／ ".join(f"線{i + 1} {k}" for i, k in enumerate(top5)) + '"',
+          "    x-axis [" + ", ".join(f'"{w}"' for w in weeks) + "]", '    y-axis "%" 0 --> 100'] + \
+         ["    line [" + ", ".join(str(hv.get((w, k), 0)) for w in weeks) + "]" for k in top5] + ["```", "",
+          "1週目は点だけ。毎週土曜に1点ずつ増える。", ""]
 
     text = "\n".join(L) + "\n"
     (ROOT / "README.md").write_text(text, encoding="utf-8")

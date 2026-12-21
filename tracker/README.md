@@ -13,6 +13,26 @@
 | to_apply | 1 |
 | watching | 1 |
 
+## グラフ：求められる割合（棒）と手持ち（線・レベル×33）
+
+```mermaid
+xychart-beta
+    title "上位12の技術：求人の割合 % と手持ち"
+    x-axis ["python", "llm", "agents", "rag_search", "docker_k8s", "ci_cd", "cloud", "prompt_injection", "ai_safety", "soc_siem", "vuln_owasp", "typescript_js"]
+    y-axis "%" 0 --> 100
+    bar [100, 100, 100, 50, 50, 50, 50, 50, 50, 50, 50, 0]
+    line [99, 66, 33, 66, 33, 0, 0, 0, 0, 0, 0, 0]
+```
+
+棒が高くて線が低い所＝穴。
+
+```mermaid
+pie showData
+    title "求人の状態"
+    "to_apply" : 1
+    "watching" : 1
+```
+
 ## 求められる技術 × 手持ち（追っている求人 2件のうち本文を読めた 2件）
 
 求める割合（BM25）＝長いページに1回だけ出る言葉（メニューなど）を外して数えた割合。1回でも＝単純に1回でも出た割合。
@@ -59,4 +79,20 @@ idf＝大きいほど一部の求人だけが求める技術。Δ＝先週との
 | Example Security AG |  | 1 | 1 |
 
 注：レーダーが見つけた月で、会社が出した月とは少しずれる。1年分たまると「毎年この月」が見える。
+
+## グラフ：週ごとの推移（上位5の技術・求人の割合 %）
+
+```mermaid
+xychart-beta
+    title "線1 python ／ 線2 llm ／ 線3 agents ／ 線4 rag_search ／ 線5 docker_k8s"
+    x-axis ["2026-W52"]
+    y-axis "%" 0 --> 100
+    line [100]
+    line [100]
+    line [100]
+    line [50]
+    line [50]
+```
+
+1週目は点だけ。毎週土曜に1点ずつ増える。
 
